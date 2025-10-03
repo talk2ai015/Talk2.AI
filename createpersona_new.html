@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talk2.AI - Create Persona</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .persona-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 50px 40px;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 8px 32px rgba(45, 80, 22, 0.15);
+      animation: slideUp 0.5s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .header h2 {
+      font-size: 28px;
+      color: #2d5016;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      display: block;
+      color: #2d5016;
+      margin-bottom: 8px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      background: white;
+      font-size: 14px;
+      font-family: inherit;
+      transition: all 0.3s;
+      color: #1a1a1a;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #999;
+    }
+
+    input:focus, 
+    textarea:focus, 
+    select:focus {
+      outline: none;
+      border-color: #a4d086;
+      background: #f9fdf7;
+      box-shadow: 0 0 0 3px rgba(164, 208, 134, 0.1);
+    }
+
+    input:hover,
+    textarea:hover,
+    select:hover {
+      border-color: #a4d086;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    select {
+      appearance: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%232d5016' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 40px;
+    }
+
+    .char-count {
+      font-size: 12px;
+      color: #999;
+      text-align: right;
+      margin-top: 5px;
+    }
+
+    .create-btn {
+      margin-top: 30px;
+      padding: 16px;
+      width: 100%;
+      background: linear-gradient(135deg, #e66c6c 0%, #d85a5a 100%);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(230, 108, 108, 0.3);
+    }
+
+    .create-btn:hover {
+      background: linear-gradient(135deg, #cf5858 0%, #c04848 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(230, 108, 108, 0.4);
+    }
+
+    .create-btn:active {
+      transform: translateY(0);
+    }
+
+    .optional-tag {
+      font-size: 12px;
+      color: #999;
+      font-weight: 400;
+      margin-left: 5px;
+    }
+
+    /* Upload section for voice */
+    .voice-options {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .voice-btn {
+      flex: 1;
+      padding: 10px;
+      background: #f0f0f0;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: #666;
+    }
+
+    .voice-btn:hover {
+      border-color: #a4d086;
+      background: #f9fdf7;
+      color: #2d5016;
+    }
+
+    .voice-btn.active {
+      background: #a4d086;
+      border-color: #a4d086;
+      color: white;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .persona-container {
+        padding: 40px 30px;
+      }
+
+      .header h2 {
+        font-size: 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+
+      .persona-container {
+        padding: 30px 20px;
+      }
+
+      .voice-options {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="persona-container">
+    <div class="header">
+      <h2>Create a Persona</h2>
+      <p>Design your AI character with unique personality traits</p>
+    </div>
+
+    <form id="personaForm">
+      <div class="form-group">
+        <label for="charName">Character Name</label>
+        <input type="text" id="charName" placeholder="e.g., Elon Musk" required>
+      </div>
+
+      <div class="form-group">
+        <label for="tagline">Tagline</label>
+        <input type="text" id="tagline" placeholder="Add a short tagline of your character" required>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" placeholder="How would your character describe themselves?" maxlength="500" required></textarea>
+        <div class="char-count"><span id="charCount">0</span>/500</div>
+      </div>
+
+      <div class="form-group">
+        <label for="greeting">
+          Greeting
+          <span class="optional-tag">(Optional)</span>
+        </label>
+        <input type="text" id="greeting" placeholder="Hey, good to meet you. How's it going?">
+      </div>
+
+      <div class="form-group">
+        <label>Voice <span class="optional-tag">(Optional)</span></label>
+        <select id="voiceSelect">
+          <option value="" disabled selected>Select a voice option</option>
+          <option value="male1">Male Voice 1</option>
+          <option value="male2">Male Voice 2</option>
+          <option value="female1">Female Voice 1</option>
+          <option value="female2">Female Voice 2</option>
+          <option value="custom">Upload Custom Voice</option>
+        </select>
+      </div>
+
+      <button type="submit" class="create-btn">Create Character</button>
+    </form>
+  </div>
+
+  <script>
+    // Character counter for description
+    const description = document.getElementById('description');
+    const charCount = document.getElementById('charCount');
+
+    description.addEventListener('input', function() {
+      charCount.textContent = this.value.length;
+    });
+
+    // Form submission
+    document.getElementById('personaForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const formData = {
+        name: document.getElementById('charName').value,
+        tagline: document.getElementById('tagline').value,
+        description: document.getElementById('description').value,
+        greeting: document.getElementById('greeting').value,
+        voice: document.getElementById('voiceSelect').value
+      };
+
+      console.log('Persona Created:', formData);
+      alert(`Successfully created persona: ${formData.name}!`);
+      
+      // Reset form
+      this.reset();
+      charCount.textContent = '0';
+    });
+
+    // Voice select animation
+    const voiceSelect = document.getElementById('voiceSelect');
+    voiceSelect.addEventListener('change', function() {
+      if (this.value === 'custom') {
+        alert('Custom voice upload feature coming soon!');
+      }
+    });
+  </script>
+</body>
+</html>

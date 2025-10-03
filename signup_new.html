@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talk2.AI - Sign Up</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .signup-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 50px 45px;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 8px 32px rgba(45, 80, 22, 0.15);
+      animation: slideUp 0.5s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .signup-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #2d5016;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .signup-header h2 {
+      font-size: 32px;
+      color: #2d5016;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .signup-header p {
+      font-size: 15px;
+      color: #666;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #2d5016;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      background: white;
+      font-size: 15px;
+      font-family: inherit;
+      transition: all 0.3s;
+      color: #1a1a1a;
+    }
+
+    input::placeholder {
+      color: #999;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #a4d086;
+      background: #f9fdf7;
+      box-shadow: 0 0 0 3px rgba(164, 208, 134, 0.1);
+    }
+
+    input:hover {
+      border-color: #a4d086;
+    }
+
+    .password-toggle {
+      position: relative;
+    }
+
+    .password-toggle input {
+      padding-right: 45px;
+    }
+
+    .toggle-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #999;
+      font-size: 18px;
+      user-select: none;
+    }
+
+    .toggle-icon:hover {
+      color: #2d5016;
+    }
+
+    .password-strength {
+      margin-top: 8px;
+      font-size: 12px;
+    }
+
+    .strength-bar {
+      height: 4px;
+      background: #e0e0e0;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      transition: all 0.3s;
+      border-radius: 2px;
+    }
+
+    .strength-weak { 
+      width: 33%;
+      background: #e66c6c;
+    }
+
+    .strength-medium { 
+      width: 66%;
+      background: #f9a825;
+    }
+
+    .strength-strong { 
+      width: 100%;
+      background: #4d7f31;
+    }
+
+.signup-btn {
+  width: 200px;               /* optional: fixed width for nicer layout */
+  padding: 16px;
+  background: linear-gradient(135deg, #2d5016 0%, #4d7f31 100%);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(45, 80, 22, 0.3);
+  margin: 10px auto 0 auto;   /* centers the button horizontally */
+  display: block;             /* makes margin auto work */
+  text-align: center;         /* centers the text inside the button */
+}
+
+
+    .signup-btn:hover {
+      background: linear-gradient(135deg, #1f3810 0%, #2d5016 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(45, 80, 22, 0.4);
+    }
+
+    .signup-btn:active {
+      transform: translateY(0);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 30px 0;
+      color: #999;
+      font-size: 13px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e0e0e0;
+    }
+
+    .divider::before {
+      margin-right: 15px;
+    }
+
+    .divider::after {
+      margin-left: 15px;
+    }
+
+    .login-section {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .login-section a {
+      color: #2d5016;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .login-section a:hover {
+      color: #4d7f31;
+      text-decoration: underline;
+    }
+
+    .error-message {
+      background: #ffebee;
+      color: #c62828;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      display: none;
+      animation: shake 0.3s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    .terms {
+      font-size: 12px;
+      color: #666;
+      margin-top: 20px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .terms a {
+      color: #2d5016;
+      text-decoration: none;
+    }
+
+    .terms a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .signup-container {
+        padding: 40px 30px;
+      }
+
+      .signup-header h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <div class="signup-header">
+      <div class="logo">Talk2.AI</div>
+      <h2>Create Account</h2>
+      <p>Start your AI conversation journey</p>
+    </div>
+
+    <div class="error-message" id="errorMessage"></div>
+
+    <form id="signupForm">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Choose a username" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-toggle">
+          <input type="password" id="password" placeholder="Create a strong password" required>
+          <span class="toggle-icon" id="togglePassword">👁️</span>
+        </div>
+        <div class="password-strength">
+          <div class="strength-bar">
+            <div class="strength-fill" id="strengthFill"></div>
+          </div>
+        </div>
+      </div>
+
+<a href="dashboard_new.html" class="signup-btn">Sign Up</a>
+      <div class="terms">
+        By signing up, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>
+      </div>
+    </form>
+
+    <div class="divider">OR</div>
+
+    <div class="login-section">
+      Already have an account? <a href="login_new.html" id="loginLink">Login</a>
+    </div>
+  </div>
+
+  <script>
+    // Password toggle
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+    const strengthFill = document.getElementById('strengthFill');
+
+    togglePassword.addEventListener('click', function() {
+      const type = passwordInput.type === 'password' ? 'text' : 'password';
+      passwordInput.type = type;
+      this.textContent = type === 'password' ? '👁️' : '🙈';
+    });
+
+    // Password strength checker
+    passwordInput.addEventListener('input', function() {
+      const password = this.value;
+      let strength = 0;
+
+      if (password.length >= 6) strength++;
+      if (password.length >= 10) strength++;
+      if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+      if (/\d/.test(password)) strength++;
+      if (/[^a-zA-Z\d]/.test(password)) strength++;
+
+      strengthFill.className = 'strength-fill';
+      
+      if (strength <= 2) {
+        strengthFill.classList.add('strength-weak');
+      } else if (strength <= 4) {
+        strengthFill.classList.add('strength-medium');
+      } else {
+        strengthFill.classList.add('strength-strong');
+      }
+    });
+
+    // Form submission
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const errorMessage = document.getElementById('errorMessage');
+
+      // Validation
+      if (!username || !email || !password) {
+        errorMessage.textContent = 'Please fill in all fields.';
+        errorMessage.style.display = 'block';
+        return;
+      }
+
+      if (username.length < 3) {
+        errorMessage.textContent = 'Username must be at least 3 characters long.';
+        errorMessage.style.display = 'block';
+        return;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        errorMessage.textContent = 'Please enter a valid email address.';
+        errorMessage.style.display = 'block';
+        return;
+      }
+
+      if (password.length < 6) {
+        errorMessage.textContent = 'Password must be at least 6 characters long.';
+        errorMessage.style.display = 'block';
+        return;
+      }
+
+      // Hide error message
+      errorMessage.style.display = 'none';
+
+      // Simulate successful signup
+      console.log('Signup data:', { username, email, password: '***' });
+      alert(`Account created successfully! Welcome, ${username}! 🎉`);
+      
+      // Reset form
+      this.reset();
+      strengthFill.className = 'strength-fill';
+    });
+
+    // Login link
+    document.getElementById('loginLink').addEventListener('click', function(e) {
+      //e.preventDefault();
+      alert('Redirecting to login page...');
+    });
+
+    // Clear error message on input
+    document.querySelectorAll('input').forEach(input => {
+      input.addEventListener('input', function() {
+        document.getElementById('errorMessage').style.display = 'none';
+      });
+    });
+  </script>
+</body>
+</html>

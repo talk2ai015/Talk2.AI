@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talk2.AI - Login</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .login-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 50px 45px;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 8px 32px rgba(45, 80, 22, 0.15);
+      animation: slideUp 0.5s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #2d5016;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .login-header h2 {
+      font-size: 32px;
+      color: #2d5016;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .login-header p {
+      font-size: 15px;
+      color: #666;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #2d5016;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      background: white;
+      font-size: 15px;
+      font-family: inherit;
+      transition: all 0.3s;
+      color: #1a1a1a;
+    }
+
+    input::placeholder {
+      color: #999;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #a4d086;
+      background: #f9fdf7;
+      box-shadow: 0 0 0 3px rgba(164, 208, 134, 0.1);
+    }
+
+    input:hover {
+      border-color: #a4d086;
+    }
+
+    .forgot-password {
+      text-align: right;
+      margin-top: 8px;
+      margin-bottom: 25px;
+    }
+
+    .forgot-password a {
+      font-size: 13px;
+      color: #2d5016;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .forgot-password a:hover {
+      color: #4d7f31;
+      text-decoration: underline;
+    }
+.login-btn {
+  width: 200px; /* fixed width */
+  padding: 16px;
+  background: linear-gradient(135deg, #2d5016 0%, #4d7f31 100%);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(45, 80, 22, 0.3);
+  display: block;       /* makes button block-level */
+  margin: 0 auto;       /* centers button horizontally */
+  text-align: center;   /* centers the text inside the button */
+}
+
+
+    .login-btn:hover {
+      background: linear-gradient(135deg, #1f3810 0%, #2d5016 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(45, 80, 22, 0.4);
+    }
+
+    .login-btn:active {
+      transform: translateY(0);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 30px 0;
+      color: #999;
+      font-size: 13px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e0e0e0;
+    }
+
+    .divider::before {
+      margin-right: 15px;
+    }
+
+    .divider::after {
+      margin-left: 15px;
+    }
+
+    .register-section {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .register-section a {
+      color: #2d5016;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .register-section a:hover {
+      color: #4d7f31;
+      text-decoration: underline;
+    }
+
+    .error-message {
+      background: #ffebee;
+      color: #c62828;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      display: none;
+      animation: shake 0.3s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    .password-toggle {
+      position: relative;
+    }
+
+    .password-toggle input {
+      padding-right: 45px;
+    }
+
+    .toggle-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #999;
+      font-size: 18px;
+      user-select: none;
+    }
+
+    .toggle-icon:hover {
+      color: #2d5016;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .login-container {
+        padding: 40px 30px;
+      }
+
+      .login-header h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-header">
+      <div class="logo">Talk2.AI</div>
+      <h2>Welcome Back</h2>
+      <p>Login to continue your conversations</p>
+    </div>
+
+    <div class="error-message" id="errorMessage"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter your username" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-toggle">
+          <input type="password" id="password" placeholder="Enter your password" required>
+          <span class="toggle-icon" id="togglePassword">👁️</span>
+        </div>
+      </div>
+
+      <div class="forgot-password">
+        <a href="#" id="forgotLink">Forgot password?</a>
+      </div>
+
+     <a href="dashboard_new.html" class="login-btn">Login</a>
+    </form>
+
+    <div class="divider">OR</div>
+
+    <div class="register-section">
+      New user? <a href="signup_new.html" id="registerLink">Create an account</a>
+    </div>
+  </div>
+
+  <script>
+    // Password toggle
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+
+    togglePassword.addEventListener('click', function() {
+      const type = passwordInput.type === 'password' ? 'text' : 'password';
+      passwordInput.type = type;
+      this.textContent = type === 'password' ? '👁️' : '🙈';
+    });
+
+    // Form submission
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const errorMessage = document.getElementById('errorMessage');
+
+      // Basic validation
+      if (!username || !password) {
+        errorMessage.textContent = 'Please enter both username and password.';
+        errorMessage.style.display = 'block';
+        return;
+      }
+
+      if (password.length < 6) {
+        errorMessage.textContent = 'Password must be at least 6 characters long.';
+        errorMessage.style.display = 'block';
+        return;
+      }
+
+      // Hide error message
+      errorMessage.style.display = 'none';
+
+      // Simulate successful login
+      console.log('Login attempt:', { username, password: '***' });
+      alert(`Welcome back, ${username}! 🎉`);
+      
+      // Reset form
+      this.reset();
+    });
+
+    // Forgot password link
+    document.getElementById('forgotLink').addEventListener('click', function(e) {
+      e.preventDefault();
+      alert('Password reset feature coming soon!');
+    });
+
+    // Register link
+    document.getElementById('registerLink').addEventListener('click', function(e) {
+      //e.preventDefault();
+      alert('Redirecting to registration page...');
+    });
+
+    // Clear error message on input
+    document.querySelectorAll('input').forEach(input => {
+      input.addEventListener('input', function() {
+        document.getElementById('errorMessage').style.display = 'none';
+      });
+    });
+  </script>
+</body>
+</html>

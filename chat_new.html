@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talk2.AI - Chat</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* Persona Header */
+    .header {
+      display: flex;
+      align-items: center;
+      padding: 20px 25px;
+      background: linear-gradient(135deg, #2d5016 0%, #4d7f31 100%);
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .header img {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      margin-right: 15px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-info {
+      position: relative;
+      z-index: 1;
+    }
+
+    .header h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .header p {
+      margin: 5px 0 0 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 300;
+    }
+
+    /* Chat Wrapper */
+    .chat-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      background: transparent;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      padding: 0 20px;
+    }
+
+    /* Chat Area */
+    .chat-container {
+      flex: 1;
+      padding: 30px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .chat-container::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .chat-container::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+    }
+
+    .chat-container::-webkit-scrollbar-thumb {
+      background: rgba(101, 160, 66, 0.5);
+      border-radius: 10px;
+    }
+
+    .chat-container::-webkit-scrollbar-thumb:hover {
+      background: rgba(101, 160, 66, 0.7);
+    }
+
+    .message {
+      max-width: 75%;
+      padding: 14px 18px;
+      border-radius: 18px;
+      font-size: 15px;
+      line-height: 1.5;
+      display: inline-block;
+      animation: slideIn 0.3s ease-out;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #83bc5f 0%, #6fa84d 100%);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .persona {
+      align-self: flex-start;
+      background: linear-gradient(135deg, #65a042 0%, #528936 100%);
+      color: #fff;
+      border-bottom-left-radius: 4px;
+    }
+
+    /* Input Area */
+    .input-wrapper {
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+
+    .chat-input {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 25px;
+      padding: 8px 8px 8px 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .chat-input:focus-within {
+      box-shadow: 0 6px 30px rgba(101, 160, 66, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 12px 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 15px;
+      color: #333;
+    }
+
+    .chat-input input::placeholder {
+      color: #999;
+    }
+
+    .chat-input button {
+      background: linear-gradient(135deg, #65a042 0%, #528936 100%);
+      color: #fff;
+      border: none;
+      padding: 12px 14px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      box-shadow: 0 2px 10px rgba(101, 160, 66, 0.4);
+    }
+
+    .chat-input button:hover {
+      background: linear-gradient(135deg, #528936 0%, #3c6229 100%);
+      transform: scale(1.1) rotate(15deg);
+      box-shadow: 0 4px 15px rgba(101, 160, 66, 0.6);
+    }
+
+    .chat-input button:active {
+      transform: scale(0.95);
+    }
+
+    .chat-input button svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* Typing indicator */
+    .typing-indicator {
+      align-self: flex-start;
+      display: flex;
+      gap: 4px;
+      padding: 14px 18px;
+      background: linear-gradient(135deg, #65a042 0%, #528936 100%);
+      border-radius: 18px;
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .typing-indicator span {
+      width: 8px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      animation: typing 1.4s infinite;
+    }
+
+    .typing-indicator span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .typing-indicator span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes typing {
+      0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.7;
+      }
+      30% {
+        transform: translateY(-10px);
+        opacity: 1;
+      }
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+      .chat-wrapper {
+        padding: 0 10px;
+      }
+
+      .message {
+        max-width: 85%;
+        font-size: 14px;
+      }
+
+      .header {
+        padding: 15px 20px;
+      }
+
+      .header h2 {
+        font-size: 18px;
+      }
+
+      .header p {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Persona Header -->
+  <div class="header">
+    <img id="persona-img" src="https://upload.wikimedia.org/wikipedia/commons/4/49/Elon_Musk_2015.jpg" alt="Persona">
+    <div class="header-info">
+      <h2 id="persona-name">ELON MUSK</h2>
+      <p id="persona-desc">CEO of Tesla, SpaceX, Neuralink, and founder of xAI</p>
+    </div>
+  </div>
+
+  <!-- Chat Wrapper -->
+  <div class="chat-wrapper">
+    <!-- Chat Messages -->
+    <div class="chat-container" id="chat-box">
+      <div class="message user">Hey Elon!</div>
+      <div class="message persona">Ah, what's up? I'm busy changing the world, one tweet at a time. What's on your mind?</div>
+      <div class="message user">What is Neuralink?</div>
+      <div class="message persona">Neuralink is not just a project, it's a revolution. We're talking about merging human and machine, transcending the limitations of our biology.</div>
+    </div>
+
+    <!-- Chat Input -->
+    <div class="input-wrapper">
+      <div class="chat-input">
+        <input type="text" id="messageInput" placeholder="Chat with Elon">
+        <button id="sendBtn">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById("chat-box");
+    const messageInput = document.getElementById("messageInput");
+    const sendBtn = document.getElementById("sendBtn");
+
+    function addMessage(text, sender) {
+      const msg = document.createElement("div");
+      msg.classList.add("message", sender);
+      msg.textContent = text;
+      chatBox.appendChild(msg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function showTypingIndicator() {
+      const indicator = document.createElement("div");
+      indicator.classList.add("typing-indicator");
+      indicator.id = "typing";
+      indicator.innerHTML = "<span></span><span></span><span></span>";
+      chatBox.appendChild(indicator);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+      const indicator = document.getElementById("typing");
+      if (indicator) {
+        indicator.remove();
+      }
+    }
+
+    sendBtn.addEventListener("click", () => {
+      const text = messageInput.value.trim();
+      if (text) {
+        addMessage(text, "user");
+        messageInput.value = "";
+
+        showTypingIndicator();
+        
+        setTimeout(() => {
+          removeTypingIndicator();
+          addMessage("Interesting! Let me think more about that...", "persona");
+        }, 1500);
+      }
+    });
+
+    messageInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        sendBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>
