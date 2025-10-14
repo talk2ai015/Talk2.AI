@@ -74,7 +74,7 @@
       padding: 120px 40px 80px;
     }
 
-    .profile-container {
+    /* .profile-container {
       position: relative;
       width: 200px;
       height: 200px;
@@ -113,7 +113,52 @@
 
     .top-left { top: -10px; left: -40px; }
     .top-right { top: -10px; right: -40px; }
-    .bottom-right { bottom: -10px; right: -40px; }
+    .bottom-right { bottom: -10px; right: -40px; } */
+.profile-container {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      margin-bottom: 60px;
+    }
+
+    .main-profile {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 200px;
+      height: 200px;
+      border-radius: 24px;
+      object-fit: cover;
+      border: 4px solid #fff;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      z-index: 2;
+    }
+
+    .small-circle {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border-radius: 16px;
+      border: 3px solid #fff;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .small-circle:hover {
+      transform: scale(1.1);
+    }
+
+    .small-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .top-left { top: 20px; left: 0px; }
+    .top-right { top: 20px; right: 0px; }
+    .bottom-right { bottom: 20px; right: 0px; }
 
     h1 {
       font-size: 56px;
@@ -316,15 +361,15 @@
   <!-- Hero Section -->
   <section id="home" class="hero">
     <div class="profile-container">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e8/Elon_Musk_Royal_Society.jpg" alt="Main Profile" class="main-profile">
+      <img src="https://futureoflife.org/wp-content/uploads/2020/08/elon_musk_royal_society.jpg" alt="Main Profile" class="main-profile">
       <div class="small-circle top-left">
         <img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Barack_Obama.jpg" alt="Persona 1">
       </div>
       <div class="small-circle top-right">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/5/56/Oprah_in_2014.jpg" alt="Persona 2">
+        <img src="https://www.vepachedu.org/kalpana" alt="Persona 2">
       </div>
       <div class="small-circle bottom-right">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/Albert_Einstein_1947.jpg" alt="Persona 3">
+        <img src="https://res.cloudinary.com/jerrick/image/upload/d_642250b563292b35f27461a7.png,f_jpg,fl_progressive,q_auto,w_1024/643165cc56d4cd001d205b3c.jpg" alt="Persona 3">
       </div>
     </div>
     
